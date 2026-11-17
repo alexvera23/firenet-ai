@@ -357,7 +357,10 @@ class LiveInferencePipeline:
             "store": 0,
         }
         if interface:
-            sniff_kwargs["iface"] = interface
+            if "," in interface:
+                sniff_kwargs["iface"] = [i.strip() for i in interface.split(",") if i.strip()]
+            else:
+                sniff_kwargs["iface"] = interface
         if bpf:
             sniff_kwargs["filter"] = bpf
         if timeout > 0:
