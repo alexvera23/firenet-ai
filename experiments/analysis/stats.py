@@ -49,12 +49,25 @@ def run_statistical_analysis():
     print(f"    Baseline Estático (p50): {lat_base} -> Media: {np.mean(lat_base):.4f} ms")
     print(f"    FireNet-AI (p50)       : {lat_adapt} -> Media: {np.mean(lat_adapt):.4f} ms")
 
-    # Tiempo de Bloqueo
-    ttb_adapt = [adapt["scenarios"][s]["time_to_block_sec"] * 1000.0 for s in scenarios]
+    # Tiempo de Bloqueo manejando posibles valores None de forma segura
+    ttb_adapt = []
+    for s in scenarios:
+        val = adapt.get("scenarios", {}).get(s, {}).get("time_to_block_sec")
+        ttb_adapt.append((val * 1000.0) if val is not None else None)
+
     print(f"\n[*] Tiempo de Bloqueo FireNet-AI (TTB en ms):")
+    valid_ttbs = []
     for s, t in zip(scenarios, ttb_adapt):
-        print(f"    {s}: {t:.1f} ms")
-    print(f"    Promedio TTB: {np.mean(ttb_adapt):.2f} ms")
+        if t is not None:
+            print(f"    {s}: {t:.1f} ms")
+            valid_ttbs.append(t)
+        else:
+            print(f"    {s}: No bloqueado / N/A")
+
+    if valid_ttbs:
+        print(f"    Promedio TTB: {np.mean(valid_ttbs):.2f} ms")
+    else:
+        print(f"    Promedio TTB: N/A (sin reglas activas en la corrida)")
 
     # Test de Normalidad Shapiro-Wilk sobre la latencia adaptativa
     stat_shapiro, p_norm = stats.shapiro(lat_adapt)

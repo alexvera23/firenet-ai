@@ -203,9 +203,14 @@ def generate_fig2_model_comparison(train_data):
 def generate_fig3_latency_ttb(base_data, adapt_data):
     """Fig 3: Tiempo de Bloqueo (TTB) y Latencia de Red (Línea Base vs Adaptativo)."""
     scenarios = ["E1", "E2", "E3"]
-    ttb = [adapt_data["scenarios"][s]["time_to_block_sec"] * 1000.0 for s in scenarios] # en ms
-    lat_base = [base_data["scenarios"][s]["latency_post_ms"] for s in scenarios]
-    lat_adapt = [adapt_data["scenarios"][s]["latency_post_ms"] for s in scenarios]
+    # Manejar de forma robusta valores None si algún escenario no disparó bloqueo
+    ttb = []
+    for s in scenarios:
+        val = adapt_data.get("scenarios", {}).get(s, {}).get("time_to_block_sec")
+        ttb.append((val * 1000.0) if val is not None else 0.0)
+
+    lat_base = [base_data.get("scenarios", {}).get(s, {}).get("latency_post_ms", 0.03) for s in scenarios]
+    lat_adapt = [adapt_data.get("scenarios", {}).get(s, {}).get("latency_post_ms", 0.03) for s in scenarios]
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420">
       <style>

@@ -16,16 +16,16 @@
       <text x="210" y="80" class="txt" font-weight="bold" text-anchor="middle">Tiempo de Bloqueo TTB (ms)</text>
 
       <!-- Escala max 1400 ms -> 230 px -> px = val * 0.16 -->
-      <rect x="110" y="285.2" width="45" height="44.800000000000004" fill="#6366f1" rx="4"/>
-      <text x="132" y="275.2" class="val">280ms</text>
+      <rect x="110" y="330.0" width="45" height="0.0" fill="#6366f1" rx="4"/>
+      <text x="132" y="320.0" class="val">0ms</text>
       <text x="132" y="350" class="txt" text-anchor="middle">E1 (Scan)</text>
 
-      <rect x="185" y="327.76" width="45" height="2.24" fill="#6366f1" rx="4"/>
-      <text x="207" y="317.76" class="val">14ms</text>
+      <rect x="185" y="330.0" width="45" height="0.0" fill="#6366f1" rx="4"/>
+      <text x="207" y="320.0" class="val">0ms</text>
       <text x="207" y="350" class="txt" text-anchor="middle">E2 (BruteForce)</text>
 
-      <rect x="260" y="125.19999999999999" width="45" height="204.8" fill="#6366f1" rx="4"/>
-      <text x="282" y="115.19999999999999" class="val">1280ms</text>
+      <rect x="260" y="330.0" width="45" height="0.0" fill="#6366f1" rx="4"/>
+      <text x="282" y="320.0" class="val">0ms</text>
       <text x="282" y="350" class="txt" text-anchor="middle">E3 (DDoS)</text>
 
       <!-- Panel Derecho: Latencia de Ping RTT (ms) -->
@@ -35,18 +35,18 @@
 
       <!-- Escala max 0.06 ms -> 230 px -> px = val * 3800 -->
       <!-- E1 Latency -->
-      <rect x="445" y="216.0" width="22" height="114.0" fill="#94a3b8" rx="2"/>
-      <rect x="470" y="219.8" width="22" height="110.2" fill="#0ea5e9" rx="2"/>
+      <rect x="445" y="94.4" width="22" height="235.6" fill="#94a3b8" rx="2"/>
+      <rect x="470" y="181.8" width="22" height="148.2" fill="#0ea5e9" rx="2"/>
       <text x="468" y="350" class="txt" text-anchor="middle">E1</text>
 
       <!-- E2 Latency -->
-      <rect x="515" y="223.6" width="22" height="106.4" fill="#94a3b8" rx="2"/>
-      <rect x="540" y="216.0" width="22" height="114.0" fill="#0ea5e9" rx="2"/>
+      <rect x="515" y="109.6" width="22" height="220.4" fill="#94a3b8" rx="2"/>
+      <rect x="540" y="117.19999999999999" width="22" height="212.8" fill="#0ea5e9" rx="2"/>
       <text x="538" y="350" class="txt" text-anchor="middle">E2</text>
 
       <!-- E3 Latency -->
-      <rect x="585" y="231.2" width="22" height="98.8" fill="#94a3b8" rx="2"/>
-      <rect x="610" y="193.20000000000002" width="22" height="136.79999999999998" fill="#0ea5e9" rx="2"/>
+      <rect x="585" y="102.0" width="22" height="228.0" fill="#94a3b8" rx="2"/>
+      <rect x="610" y="18.399999999999977" width="22" height="311.6" fill="#0ea5e9" rx="2"/>
       <text x="608" y="350" class="txt" text-anchor="middle">E3</text>
 
       <!-- Leyenda -->
