@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="450" viewBox="0 0 700 450">
+      <style>
+        .title { font-family: sans-serif; font-size: 18px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+        .sub { font-family: sans-serif; font-size: 12px; fill: #64748b; text-anchor: middle; }
+        .axis { stroke: #cbd5e1; stroke-width: 1.5; }
+        .txt { font-family: sans-serif; font-size: 12px; fill: #334155; }
+        .val { font-family: sans-serif; font-size: 11px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+      </style>
+      <rect width="700" height="450" fill="#ffffff"/>
+      <text x="350" y="40" class="title">Figura 2: Comparación de Arquitecturas de Clasificación</text>
+      <text x="350" y="60" class="sub">Métricas de Detección Anti-Leakage y Latencia de Inferencia</text>
+
+      <!-- Panel Izquierdo: F1 y Recall -->
+      <line x1="80" y1="350" x2="350" y2="350" class="axis"/>
+      <line x1="80" y1="100" x2="80" y2="350" class="axis"/>
+      <text x="215" y="90" class="txt" font-weight="bold" text-anchor="middle">Desempeño de Clasificación (0 a 1.0)</text>
+
+      <!-- Grid y escalas Y -->
+      <line x1="80" y1="225" x2="350" y2="225" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+      <text x="70" y="228" class="txt" text-anchor="end">0.5</text>
+      <line x1="80" y1="100" x2="350" y2="100" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+      <text x="70" y="103" class="txt" text-anchor="end">1.0</text>
+
+      <!-- Barras RandomForest (x=110) -->
+      <rect x="105" y="242.3" width="28" height="107.7" fill="#3b82f6" rx="3"/>
+      <text x="119" y="232.3" class="val">0.43</text>
+      <rect x="135" y="281.375" width="28" height="68.625" fill="#93c5fd" rx="3"/>
+      <text x="149" y="271.375" class="val">0.27</text>
+      <text x="134" y="370" class="txt" text-anchor="middle">RF</text>
+
+      <!-- Barras XGBoost (x=190) -->
+      <rect x="185" y="242.575" width="28" height="107.42500000000001" fill="#3b82f6" rx="3"/>
+      <text x="199" y="232.575" class="val">0.43</text>
+      <rect x="215" y="281.375" width="28" height="68.625" fill="#93c5fd" rx="3"/>
+      <text x="229" y="271.375" class="val">0.27</text>
+      <text x="214" y="370" class="txt" text-anchor="middle">XGB</text>
+
+      <!-- Barras MLP (x=270) -->
+      <rect x="265" y="100.0" width="28" height="250.0" fill="#10b981" rx="3"/>
+      <text x="279" y="90.0" class="val">1.00</text>
+      <rect x="295" y="100.0" width="28" height="250.0" fill="#6ee7b7" rx="3"/>
+      <text x="309" y="90.0" class="val">1.00</text>
+      <text x="294" y="370" class="txt" text-anchor="middle" font-weight="bold">MLP</text>
+
+      <!-- Panel Derecho: Latencia Inferencia (ms) -->
+      <line x1="430" y1="350" x2="650" y2="350" class="axis"/>
+      <line x1="430" y1="100" x2="430" y2="350" class="axis"/>
+      <text x="540" y="90" class="txt" font-weight="bold" text-anchor="middle">Latencia de Inferencia (ms/flujo)</text>
+
+      <!-- RF Latencia (27.9 ms -> escala max 30 ms = 250 px -> px = val * 8.33) -->
+      <rect x="460" y="117.80725099999998" width="40" height="232.19274900000002" fill="#ef4444" rx="4"/>
+      <text x="480" y="107.80725099999998" class="val">28.0ms</text>
+      <text x="480" y="370" class="txt" text-anchor="middle">RF</text>
+
+      <!-- XGB Latencia (3.2 ms) -->
+      <rect x="525" y="323.43834" width="40" height="26.56166" fill="#f97316" rx="4"/>
+      <text x="545" y="313.43834" class="val">3.2ms</text>
+      <text x="545" y="370" class="txt" text-anchor="middle">XGB</text>
+
+      <!-- MLP Latencia (1.09 ms) -->
+      <rect x="590" y="340.899465" width="40" height="9.100535000000002" fill="#10b981" rx="4"/>
+      <text x="610" y="330.899465" class="val">1.1ms</text>
+      <text x="610" y="370" class="txt" text-anchor="middle" font-weight="bold">MLP</text>
+
+      <!-- Leyenda -->
+      <rect x="130" y="405" width="15" height="15" fill="#3b82f6" rx="2"/>
+      <text x="150" y="417" class="txt">F1-Score</text>
+      <rect x="220" y="405" width="15" height="15" fill="#93c5fd" rx="2"/>
+      <text x="240" y="417" class="txt">Recall</text>
+      <rect x="310" y="405" width="15" height="15" fill="#10b981" rx="2"/>
+      <text x="330" y="417" class="txt">MLP Óptimo (1.0ms)</text>
+    </svg>

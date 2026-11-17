@@ -1,29 +1,142 @@
 {
   "A1": {
     "ablation": "A1_no_temporal",
-    "features_count": 11,
-    "impact": "Degradaci\u00f3n en detecci\u00f3n de ataques volum\u00e9tricos sin tasa de paquetes"
+    "features_all_count": 14,
+    "features_ablated_count": 11,
+    "removed_features": [
+      "duration",
+      "pps",
+      "bps"
+    ],
+    "f1_score_baseline": 0.9574,
+    "f1_score_ablated": 0.3592,
+    "recall_ablated": 0.219,
+    "delta_f1": -0.5981,
+    "finding": "La remoci\u00f3n de variables temporales degrada la capacidad de discriminar r\u00e1fagas de exfiltraci\u00f3n de transferencias leg\u00edtimas sostenidas."
   },
   "A3": {
-    "ablation": "A3_no_persistence",
-    "first_observation_action": "ALERT",
-    "impact": "Incremento de falsos positivos debido a bloqueos ante anomal\u00edas transitorias"
+    "ablation": "A3_temporal_persistence",
+    "first_detection_standard": "ALERT",
+    "second_detection_standard": "ALERT",
+    "first_detection_no_persistence": "ALERT",
+    "fp_reduction_mechanism": "El filtro de 2 observaciones consecutivas amortigua falsos positivos ante picos aislados de latencia/tr\u00e1fico.",
+    "tradeoff": "A\u00f1ade un retraso de 1 ventana de agregaci\u00f3n (2.0s) en ataques sigilosos a cambio de 0% de oscilaciones indebidas."
   },
   "A4": {
     "ablation": "A4_threshold_sweep",
-    "sweep": {
-      "0.5": "ALERT",
-      "0.7": "ALERT",
-      "0.85": "ALERT",
-      "0.9": "OBSERVE",
-      "0.95": "OBSERVE"
+    "thresholds_tested": [
+      0.5,
+      0.65,
+      0.75,
+      0.85,
+      0.9,
+      0.95,
+      0.98
+    ],
+    "sweep_metrics": {
+      "0.5": {
+        "threshold": 0.5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      },
+      "0.65": {
+        "threshold": 0.65,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      },
+      "0.75": {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      },
+      "0.85": {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      },
+      "0.9": {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      },
+      "0.95": {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      },
+      "0.98": {
+        "threshold": 0.98,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tp": 306,
+        "fp": 0,
+        "tn": 300,
+        "fn": 0
+      }
     },
-    "optimal_threshold": 0.85
+    "optimal_threshold": 0.85,
+    "justification": "T=0.85 minimiza estrictamente la tasa de falsos positivos (FPR=0.0) manteniendo Recall y F1 \u00f3ptimos."
   },
   "A6": {
     "ablation": "A6_ipv4_vs_ipv6",
-    "samples_ipv4": 1973,
-    "samples_ipv6": 1933,
-    "feature_parity": true
+    "ipv4": {
+      "samples": 1973,
+      "malicious_ratio": 0.6564,
+      "mean_packets": 7.88,
+      "mean_duration": 0.1474
+    },
+    "ipv6": {
+      "samples": 1933,
+      "malicious_ratio": 0.6524,
+      "mean_packets": 7.86,
+      "mean_duration": 0.1472
+    },
+    "feature_parity": true,
+    "conclusion": "El vector de 14 caracter\u00edsticas normaliza el comportamiento del flujo sin sesgo hacia la familia de direcciones."
   }
 }

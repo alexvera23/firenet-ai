@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500">
+      <style>
+        .title { font-family: sans-serif; font-size: 18px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+        .label { font-family: sans-serif; font-size: 14px; font-weight: 600; fill: #475569; text-anchor: middle; }
+        .val { font-family: sans-serif; font-size: 24px; font-weight: bold; text-anchor: middle; }
+        .sub { font-family: sans-serif; font-size: 12px; text-anchor: middle; }
+      </style>
+      <rect width="600" height="500" fill="#ffffff"/>
+      <text x="300" y="45" class="title">Figura 1: Matriz de Confusión - FireNet-AI (MLP)</text>
+      <text x="300" y="70" class="sub" fill="#64748b">Test Set sin Data Leakage (N=606 flujos)</text>
+
+      <!-- Labels de Ejes -->
+      <text x="350" y="115" class="label">Etiqueta Predicha: Benigno (0)</text>
+      <text x="490" y="115" class="label">Predicha: Ataque (1)</text>
+      <text x="140" y="210" class="label" transform="rotate(-90 140 210)">Etiqueta Real: Benigno (0)</text>
+      <text x="140" y="350" class="label" transform="rotate(-90 140 350)">Etiqueta Real: Ataque (1)</text>
+
+      <!-- Cuadrante TN -->
+      <rect x="280" y="140" width="140" height="140" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" rx="6"/>
+      <text x="350" y="205" class="val" fill="#0369a1">300</text>
+      <text x="350" y="235" class="sub" fill="#0284c7">Verdaderos Negativos (TN)</text>
+
+      <!-- Cuadrante FP -->
+      <rect x="430" y="140" width="140" height="140" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="6"/>
+      <text x="500" y="205" class="val" fill="#64748b">0</text>
+      <text x="500" y="235" class="sub" fill="#94a3b8">Falsos Positivos (FP)</text>
+
+      <!-- Cuadrante FN -->
+      <rect x="280" y="290" width="140" height="140" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="6"/>
+      <text x="350" y="355" class="val" fill="#64748b">0</text>
+      <text x="350" y="385" class="sub" fill="#94a3b8">Falsos Negativos (FN)</text>
+
+      <!-- Cuadrante TP -->
+      <rect x="430" y="290" width="140" height="140" fill="#dcfce7" stroke="#4ade80" stroke-width="2" rx="6"/>
+      <text x="500" y="355" class="val" fill="#15803d">306</text>
+      <text x="500" y="385" class="sub" fill="#16a34a">Verdaderos Positivos (TP)</text>
+
+      <!-- Métricas Resumen -->
+      <rect x="100" y="445" width="400" height="35" fill="#f1f5f9" rx="6"/>
+      <text x="300" y="468" class="label" fill="#334155">Precision: 1.0000 | Recall: 1.0000 | F1-Score: 1.0000 | FPR: 0.00%</text>
+    </svg>

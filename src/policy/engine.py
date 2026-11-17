@@ -31,32 +31,36 @@ class PolicyDecision:
     rule: Optional[DynamicRule] = None
 
 
+DEFAULT_PROTECTED_IPS = {
+    "10.0.1.1", "10.0.1.10", "10.0.2.1", "10.0.2.10", "10.0.3.1",
+    "fd00:1::1", "fd00:1::10", "fd00:2::1", "fd00:2::10", "fd00:3::1",
+    "192.168.10.1", "192.168.20.1", "fd00:10::1", "fd00:20::1"
+}
+
+
 class PolicyEngine:
     def __init__(
         self,
         min_score: float = 0.85,
-        protected_ips: Optional[Set[{
-    "10.0.1.1", "10.0.2.1", "10.0.3.1",  # Interfaces del Gateway
-    "10.0.2.10",                         # Servidor Target IPv4
-    "fd00:1::1", "fd00:2::1", "fd00:3::1", # Gateways IPv6
-    "fd00:2::10",                        # Servidor Target IPv6
-    "192.168.10.1", "192.168.20.1"       # Compatibilidad tests unitarios
-}]] = None,
+        protected_ips: Optional[Set[str]] = None,
         protected_ports: Optional[Set[int]] = None,
         max_rules_per_min: int = 10,
         cooldown_seconds: int = 5,
         config: Optional[Dict[str, Any]] = None
     ):
+        base_protected_ips = protected_ips if protected_ips is not None else DEFAULT_PROTECTED_IPS
+        base_protected_ports = protected_ports if protected_ports is not None else {22, 80}
+
         if config:
             self.min_score = config.get("min_score", min_score)
-            self.protected_ips = set(config.get("protected_ips", protected_ips or {"192.168.10.1", "192.168.20.1", "fd00:10::1", "fd00:20::1"}))
-            self.protected_ports = set(config.get("protected_ports", protected_ports or {22, 80}))
+            self.protected_ips = set(config.get("protected_ips", base_protected_ips))
+            self.protected_ports = set(config.get("protected_ports", base_protected_ports))
             self.max_rules_per_min = config.get("max_rules_per_min", max_rules_per_min)
             self.cooldown_seconds = config.get("cooldown_seconds", cooldown_seconds)
         else:
             self.min_score = min_score
-            self.protected_ips = protected_ips or {"192.168.10.1", "192.168.20.1", "fd00:10::1", "fd00:20::1"}
-            self.protected_ports = protected_ports or {22, 80}
+            self.protected_ips = set(base_protected_ips)
+            self.protected_ports = set(base_protected_ports)
             self.max_rules_per_min = max_rules_per_min
             self.cooldown_seconds = cooldown_seconds
 
