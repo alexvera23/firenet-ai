@@ -1,8 +1,59 @@
+# === Python ===
 __pycache__/
 *.pyc
-data/raw/*
-data/processed/*
-models/*.pkl
-.env
+*.pyo
+*.egg-info/
+*.eggs/
+
+# === Entorno Virtual ===
 .venv/
+
+# === Testing ===
 .pytest_cache/
+htmlcov/
+.coverage
+
+# === IDE ===
+.vscode/
+.idea/
+
+# === Datos pesados (regenerables) ===
+data/raw/*.pcap
+data/processed/dataset_v1.csv.bak
+
+# === Modelos serializados pesados ===
+models/*.pkl
+
+# === Temporales ===
+*.tmp
+*.swp
+*.bak
+.env
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# ============================================
+# ARCHIVOS QUE SÍ DEBEN VERSIONARSE:
+# ============================================
+# README.md
+# requirements.txt
+# pytest.ini
+# run_tests.sh
+# src/**
+# lab/**
+# tests/**
+# models/model_metadata.json
+# experiments/runs/*.json
+# experiments/*.py
+# experiments/analysis/*.py
+# docs/figures/*.png
+# docs/figures/*.svg
+# docs/paper_draft.md
+# docs/generate_manuscript.py
+# docs/FireNet-AI_Manuscrito_Final.docx
+# docs/ROADMAP.md
+# data/schemas/*.json
+# logs/audit.jsonl
+# .gitignore
