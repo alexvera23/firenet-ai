@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>🔥 FireNet-AI</strong><br>
+  <strong> FireNet-AI</strong><br>
   <em>Firewall Adaptativo de Filtrado Dinámico IPv4/IPv6 con Machine Learning e Integración Kernel <code>nftables</code></em>
 </p>
 
@@ -13,7 +13,7 @@
 
 ---
 
-## 📋 Resumen
+##  Resumen
 
 **FireNet-AI** es un sistema de firewall adaptativo en tiempo real que combina un clasificador neuronal (Perceptrón Multicapa — MLP) con el subsistema `nftables` del kernel Linux para detectar y bloquear automáticamente ataques de red en topologías dual-stack IPv4/IPv6.
 
@@ -36,11 +36,11 @@ A diferencia de los firewalls estáticos tradicionales, FireNet-AI:
 | **Tiempo de bloqueo E1 (PortScan)** | 280 ms |
 | **Sobrecarga latencia de red** | +3.67 µs (p=0.3802, no significativo) |
 
-> 📄 **Manuscrito científico completo**: [`docs/FireNet-AI_Manuscrito_Final.docx`](docs/FireNet-AI_Manuscrito_Final.docx)
+>  **Manuscrito científico completo**: [`docs/FireNet-AI_Manuscrito_Final.docx`](docs/FireNet-AI_Manuscrito_Final.docx)
 
 ---
 
-## 🏗️ Arquitectura del Sistema
+## Arquitectura del Sistema
 
 ```
 Tráfico de Red ──► [ Sniffer Scapy L2/L3 ]
@@ -85,7 +85,7 @@ Tráfico de Red ──► [ Sniffer Scapy L2/L3 ]
 
 ---
 
-## 📁 Estructura del Repositorio
+##  Estructura del Repositorio
 
 ```
 firenet-ai/
@@ -164,7 +164,7 @@ firenet-ai/
 
 ---
 
-## ⚙️ Requisitos e Instalación
+##  Requisitos e Instalación
 
 ### Dependencias del Sistema (Arch Linux)
 
@@ -192,7 +192,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 Guía de Ejecución Paso a Paso (Reproducibilidad)
+##  Guía de Ejecución Paso a Paso (Reproducibilidad)
 
 ### Fase 1 — Infraestructura de Red (Namespaces)
 
@@ -292,7 +292,7 @@ python3 docs/generate_manuscript.py
 
 ---
 
-## 📊 Resumen de Resultados Principales
+##  Resumen de Resultados Principales
 
 ### Comparación de Modelos de Detección
 
@@ -328,7 +328,7 @@ python3 docs/generate_manuscript.py
 
 ---
 
-## 📚 Trazabilidad de Artefactos
+##  Trazabilidad de Artefactos
 
 | Artefacto | Ruta | Descripción |
 |:----------|:-----|:------------|
@@ -344,7 +344,7 @@ python3 docs/generate_manuscript.py
 
 ---
 
-## 👥 Autoría e Información Académica
+##  Autoría e Información Académica
 
 **Institución:** Benemérita Universidad Autónoma de Puebla — Facultad de Ciencias de la Computación  
 **Asignatura:** Intercomunicación y Seguridad en Redes  
@@ -353,6 +353,6 @@ python3 docs/generate_manuscript.py
 
 ---
 
-## 📄 Licencia
+##  Licencia
 
 Este proyecto fue desarrollado con fines académicos y de investigación.
