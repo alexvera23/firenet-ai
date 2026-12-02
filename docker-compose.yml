@@ -2,9 +2,17 @@ services:
   firenet:
     build: .
     container_name: firenet-ai
+    hostname: firenet-ai
+
+    extra_hosts:
+      - "firenet-ai:127.0.0.1"
+
     privileged: true
+    network_mode: none
+
     volumes:
       - .:/app
-      - /app/.venv  # Evita que el .venv de macOS sobrescriba el .venv Linux del contenedor
+      - /app/.venv
+
     tty: true
     stdin_open: true

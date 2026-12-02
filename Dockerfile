@@ -36,4 +36,4 @@ COPY . /app
 
 RUN chmod +x /app/run_tests.sh /app/lab/topology/setup_netns.fish
 
-CMD ["sleep", "infinity"]
+CMD ["bash", "/app/entrypoint.sh"]
