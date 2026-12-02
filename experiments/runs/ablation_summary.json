@@ -17,8 +17,8 @@
   "A3": {
     "ablation": "A3_temporal_persistence",
     "first_detection_standard": "ALERT",
-    "second_detection_standard": "ALERT",
-    "first_detection_no_persistence": "ALERT",
+    "second_detection_standard": "APPLY",
+    "first_detection_no_persistence": "APPLY",
     "fp_reduction_mechanism": "El filtro de 2 observaciones consecutivas amortigua falsos positivos ante picos aislados de latencia/tr\u00e1fico.",
     "tradeoff": "A\u00f1ade un retraso de 1 ventana de agregaci\u00f3n (2.0s) en ataques sigilosos a cambio de 0% de oscilaciones indebidas."
   },

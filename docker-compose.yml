@@ -1,0 +1,10 @@
+services:
+  firenet:
+    build: .
+    container_name: firenet-ai
+    privileged: true
+    volumes:
+      - .:/app
+      - /app/.venv  # Evita que el .venv de macOS sobrescriba el .venv Linux del contenedor
+    tty: true
+    stdin_open: true
