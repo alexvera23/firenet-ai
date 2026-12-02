@@ -22,7 +22,6 @@ data/raw/*.pcap
 data/processed/dataset_v1.csv.bak
 
 # === Modelos serializados pesados ===
-models/*.pkl
 
 # === Temporales ===
 *.tmp
